@@ -1,4 +1,5 @@
 import os
+import sys
 import re
 import time
 import pandas as pd
@@ -8,8 +9,11 @@ import keyboard
 from pywinauto import Desktop
 
 # ---- Abortable Sleep Override ----
+SLOW_MODE = '--slow' in sys.argv
 _original_sleep = time.sleep
 def abortable_sleep(duration):
+    if SLOW_MODE:
+        duration += 1.0
     start = time.time()
     while time.time() - start < duration:
         if keyboard.is_pressed('q'):
