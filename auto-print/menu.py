@@ -229,48 +229,29 @@ def main():
         print("=" * 40)
         # --------------------------------------------------
         
-        print("1. FULL SETUP (Click First Person -> Loop 2-17)")
-        print("2. FULL SETUP (Step-by-step Test)")
-        print("-" * 40)
-        print("3. RUN FIRST LOOP (Skipping First Click)")
-        print("14. RUN FIRST LOOP 2 (New Sequence)")
-        print("4. RUN FIRST LOOP (Step-by-step Test)")
-        print("-" * 40)
-        print("5. RUN SECOND LOOP (Postcode changed)")
-        print("13. RUN SECOND LOOP 2 (Postcode changed - New Sequence)")
-        print("6. RUN SECOND LOOP (Step-by-step Test)")
-        print("-" * 40)
-        print("7. RUN AUTO LOOP BATCH (Postcode same)")
-        print("12. RUN AUTO LOOP 2 BATCH (New Sequence)")
-        print("8. TEST AUTO LOOP BATCH (Step-by-step)")
-        print("-" * 40)
-        print("9. MASTER RUN (Auto-detect based on postcode)")
-        print("-" * 40)
-        print("10. RUN CALIBRATION (Find Coordinates)")
-        print("11. MANUAL SCAN (Grab serials & update Excel)")
-        print("-" * 40)
+        print("1. FULL SETUP")
+        print("2. RUN FIRST LOOP")
+        print("3. RUN FIRST LOOP 2")
+        print("4. RUN SECOND LOOP")
+        print("5. RUN SECOND LOOP 2")
+        print("6. RUN AUTO LOOP BATCH")
+        print("7. RUN AUTO LOOP 2 BATCH")
+        print("8. PLAN 1: First Loop + Auto Loop")
+        print("9. PLAN 2: First Loop 2 + Auto Loop 2")
+        print("10. PLAN 3: Second Loop + Auto Loop")
+        print("11. PLAN 4: Second Loop 2 + Auto Loop 2")
+        print("12. MASTER RUN")
+        print("13. RUN CALIBRATION")
+        print("14. MANUAL SCAN")
+        print("=" * 40)
         print("q. Quit")
         print("=" * 40)
         
-        choice = input("Enter your choice (1-11 or q): ")
+        choice = input("Enter your choice (1-14 or q): ")
         if choice.lower() == 'q':
             print("Exiting...")
             sys.exit(0)
             
-        elif choice == '11':
-            print("\nScanning screen for missing serial numbers...")
-            try:
-                import scan_history
-                import imp
-                imp.reload(scan_history)
-                pairs = scan_history.scan_all_from_panel()
-                print(f"Found {len(pairs)} tracking numbers on screen.")
-                if pairs:
-                    scan_history.update_csv_with_real_numbers(pairs)
-            except Exception as e:
-                print(f"Error during scan: {e}")
-            input("\nPress Enter to return to main menu...")
-        
         elif choice == '1':
             print("\nRunning Setup...")
             auto = get_automate()
@@ -279,9 +260,8 @@ def main():
             except Exception as e:
                 print(f"Error during setup: {e}")
             input("\nPress Enter to return to main menu...")
+            
         elif choice == '2':
-            setup_step_by_step_menu()
-        elif choice == '3':
             print("\nRunning First Loop (Skipping First Click)...")
             auto = get_automate()
             try:
@@ -301,7 +281,8 @@ def main():
             except Exception as e:
                 print(f"Error during first loop: {e}")
             input("\nPress Enter to return to main menu...")
-        elif choice == '14':
+            
+        elif choice == '3':
             print("\nRunning First Loop 2...")
             auto = get_automate()
             try:
@@ -321,9 +302,8 @@ def main():
             except Exception as e:
                 print(f"Error during first loop 2: {e}")
             input("\nPress Enter to return to main menu...")
+            
         elif choice == '4':
-            first_loop_step_by_step_menu()
-        elif choice == '5':
             print("\nRunning Second Loop...")
             auto = get_automate()
             try:
@@ -343,7 +323,8 @@ def main():
             except Exception as e:
                 print(f"Error during second loop: {e}")
             input("\nPress Enter to return to main menu...")
-        elif choice == '13':
+            
+        elif choice == '5':
             print("\nRunning Second Loop 2...")
             auto = get_automate()
             try:
@@ -363,9 +344,8 @@ def main():
             except Exception as e:
                 print(f"Error during second loop 2: {e}")
             input("\nPress Enter to return to main menu...")
+            
         elif choice == '6':
-            second_loop_step_by_step_menu()
-        elif choice == '7':
             print("\nRunning Auto Loop Batch...")
             try:
                 batch_size = int(input("How many Auto Loops do you want to run? "))
@@ -376,7 +356,8 @@ def main():
             except Exception as e:
                 print(f"Error during auto loop: {e}")
             input("\nPress Enter to return to main menu...")
-        elif choice == '12':
+            
+        elif choice == '7':
             print("\nRunning Auto Loop 2 Batch...")
             try:
                 batch_size = int(input("How many Auto Loop 2s do you want to run? "))
@@ -387,9 +368,96 @@ def main():
             except Exception as e:
                 print(f"Error during auto loop 2: {e}")
             input("\nPress Enter to return to main menu...")
+            
         elif choice == '8':
-            auto_loop_step_by_step_menu()
+            print("\nRunning PLAN 1: First Loop + Auto Loop...")
+            try:
+                batch_size = int(input("How many additional Auto Loops to run after? "))
+                auto = get_automate()
+                auto.run_first_trial()
+                print("=" * 40)
+                ans = input("First Loop successfully finished? (y/n): ")
+                if ans.lower() == 'y':
+                    print("Scanning for first loop tracking number...")
+                    tracking = auto.scan_for_tracking_number()
+                    auto.mark_first_unprocessed_as_done(tracking)
+                    if batch_size > 0:
+                        auto.run_loop_automation(batch_size)
+                else:
+                    print("Did not update CSV. Aborting batch sequence.")
+            except ValueError:
+                print("Invalid number.")
+            except Exception as e:
+                print(f"Error during PLAN 1: {e}")
+            input("\nPress Enter to return to main menu...")
+            
         elif choice == '9':
+            print("\nRunning PLAN 2: First Loop 2 + Auto Loop 2...")
+            try:
+                batch_size = int(input("How many additional Auto Loop 2s to run after? "))
+                auto = get_automate()
+                auto.run_first_trial_2()
+                print("=" * 40)
+                ans = input("First Loop 2 successfully finished? (y/n): ")
+                if ans.lower() == 'y':
+                    print("Scanning for first loop 2 tracking number...")
+                    tracking = auto.scan_for_tracking_number()
+                    auto.mark_first_unprocessed_as_done(tracking)
+                    if batch_size > 0:
+                        auto.run_loop_automation_2(batch_size)
+                else:
+                    print("Did not update CSV. Aborting batch sequence.")
+            except ValueError:
+                print("Invalid number.")
+            except Exception as e:
+                print(f"Error during PLAN 2: {e}")
+            input("\nPress Enter to return to main menu...")
+            
+        elif choice == '10':
+            print("\nRunning PLAN 3: Second Loop + Auto Loop...")
+            try:
+                batch_size = int(input("How many additional Auto Loops to run after? "))
+                auto = get_automate()
+                auto.run_second_loop()
+                print("=" * 40)
+                ans = input("Second Loop successfully finished? (y/n): ")
+                if ans.lower() == 'y':
+                    print("Scanning for second loop tracking number...")
+                    tracking = auto.scan_for_tracking_number()
+                    auto.mark_first_unprocessed_as_done(tracking)
+                    if batch_size > 0:
+                        auto.run_loop_automation(batch_size)
+                else:
+                    print("Did not update CSV. Aborting batch sequence.")
+            except ValueError:
+                print("Invalid number.")
+            except Exception as e:
+                print(f"Error during PLAN 3: {e}")
+            input("\nPress Enter to return to main menu...")
+            
+        elif choice == '11':
+            print("\nRunning PLAN 4: Second Loop 2 + Auto Loop 2...")
+            try:
+                batch_size = int(input("How many additional Auto Loop 2s to run after? "))
+                auto = get_automate()
+                auto.run_second_loop_2()
+                print("=" * 40)
+                ans = input("Second Loop 2 successfully finished? (y/n): ")
+                if ans.lower() == 'y':
+                    print("Scanning for second loop 2 tracking number...")
+                    tracking = auto.scan_for_tracking_number()
+                    auto.mark_first_unprocessed_as_done(tracking)
+                    if batch_size > 0:
+                        auto.run_loop_automation_2(batch_size)
+                else:
+                    print("Did not update CSV. Aborting batch sequence.")
+            except ValueError:
+                print("Invalid number.")
+            except Exception as e:
+                print(f"Error during PLAN 4: {e}")
+            input("\nPress Enter to return to main menu...")
+            
+        elif choice == '12':
             print("\nRunning Master Run (Auto-detecting postcode changes)...")
             try:
                 batch_size = int(input("How many people do you want to process? "))
@@ -400,14 +468,27 @@ def main():
             except Exception as e:
                 print(f"Error during Master Run: {e}")
             input("\nPress Enter to return to main menu...")
-        elif choice == '10':
+            
+        elif choice == '13':
             clear_screen()
             print("Starting Calibration (Press 'm' to save, 'q' to quit)...")
             os.system('python calibrate.py')
             input("\nPress Enter to return to main menu...")
-        elif choice == '11':
-            print("Exiting...")
-            sys.exit(0)
+            
+        elif choice == '14':
+            print("\nScanning screen for missing serial numbers...")
+            try:
+                import scan_history
+                import imp
+                imp.reload(scan_history)
+                pairs = scan_history.scan_all_from_panel()
+                print(f"Found {len(pairs)} tracking numbers on screen.")
+                if pairs:
+                    scan_history.update_csv_with_real_numbers(pairs)
+            except Exception as e:
+                print(f"Error during scan: {e}")
+            input("\nPress Enter to return to main menu...")
+            
         else:
             print("Invalid choice. Try again.")
             time.sleep(1)

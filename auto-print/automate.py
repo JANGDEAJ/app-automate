@@ -7,6 +7,25 @@ import pyperclip
 import keyboard
 from pywinauto import Desktop
 
+# ---- Abortable Sleep Override ----
+_original_sleep = time.sleep
+def abortable_sleep(duration):
+    start = time.time()
+    while time.time() - start < duration:
+        if keyboard.is_pressed('q'):
+            print("\n[!] 'q' pressed: Aborting current run and returning to menu...")
+            # Release all modifier keys to prevent them from getting stuck
+            keyboard.release('ctrl')
+            keyboard.release('shift')
+            keyboard.release('alt')
+            raise Exception("Run aborted by user ('q' pressed)")
+        _original_sleep(0.1)
+    remaining = duration - (time.time() - start)
+    if remaining > 0:
+        _original_sleep(remaining)
+time.sleep = abortable_sleep
+
+
 # ==================== CONFIGURATION ====================
 COORDINATES = {
     "sl2_01": (199, 166),
@@ -139,9 +158,8 @@ CREDS_FILE = "TWWMNG1_01.txt"
 
 pyautogui.FAILSAFE = True
 
-# Emergency stop hotkey: Pressing F11 or 'q' anywhere terminates the script instantly
+# Emergency stop hotkey: Pressing F11 anywhere terminates the script instantly
 keyboard.add_hotkey('f11', lambda: os._exit(0))
-keyboard.add_hotkey('q', lambda: os._exit(0))
 
 def get_credentials():
     """Reads username and password from the text file."""
@@ -1047,31 +1065,41 @@ def run_loop_automation_2(batch_size):
         row = df.loc[idx]
         run_auto_loop_2(row)
         
-        saved_indices.append(idx)
-        print(f"\nTracking scan will happen later.")
+        # Scan for the tracking number immediately after each person
+        print("Scanning for tracking number...")
+        tracking = scan_for_tracking_number()
+        if tracking:
+            print(f"Found: {tracking}")
+        else:
+            print("WARNING: No tracking number found for this person.")
+            
+        saved_indices.append((idx, tracking))
+        
+    if not saved_indices:
+        print("No people were processed.")
+        return
         
     print("=" * 40)
-    print(f"Auto Loop 2 Batch Complete.")
-    print("Now fetching tracking numbers...")
-    
-    time.sleep(DELAYS["action_wait"])
-    tracking_numbers = get_tracking_numbers(len(saved_indices))
-    
-    for i, idx in enumerate(saved_indices):
-        if i < len(tracking_numbers):
-            df.loc[idx, 'TrackingNo'] = tracking_numbers[i]
-            print(f"Assigned Tracking No {tracking_numbers[i]} to {df.loc[idx, 'ชื่อผู้รับ']}")
-        else:
-            print(f"WARNING: Could not find tracking number for {df.loc[idx, 'ชื่อผู้รับ']}")
-            df.loc[idx, 'TrackingNo'] = "NOT_FOUND"
-            
-    print("\nSaving updates to intern_b.csv...")
-    df.to_csv(DATA_FILE, index=False, encoding=ENCODING)
-    try:
-        df.to_excel('intern_b.xlsx', index=False)
-    except PermissionError:
-        print("WARNING: Cannot write to intern_b.xlsx because it is open. Only CSV was updated.")
-    print("Save complete!")
+    print(f"Finished processing {len(saved_indices)} Auto Loops (Version 2).")
+    print("Summary of what was captured:")
+    for idx, t in saved_indices:
+        name = df.loc[idx, 'ชื่อผู้รับ']
+        print(f"  -> {name}: {t if t else 'NOT FOUND (will save as DONE)'}")
+        
+    choice = input(f"\nSuccessfully finished all {len(saved_indices)} Auto Loops? (y/n): ")
+    if choice.lower() == 'y':
+        df = pd.read_csv(DATA_FILE, encoding=ENCODING)  # Re-read fresh
+        for idx, tracking in saved_indices:
+            df.loc[idx, 'TrackingNo'] = tracking if tracking else 'DONE'
+        df.to_csv(DATA_FILE, index=False, encoding=ENCODING)
+        excel_file = DATA_FILE.replace('.csv', '.xlsx')
+        try:
+            df.to_excel(excel_file, index=False)
+            print(f"Saved all tracking numbers to CSV and Excel ({excel_file}).")
+        except PermissionError:
+            print(f"Saved to CSV, but COULD NOT save to {excel_file} because it is currently OPEN in Excel. Please close it.")
+    else:
+        print("Did not update CSV. The batch will be retried next time.")
 
 def run_loop_automation(batch_size):
     """STRICT AUTO LOOP BATCH (Ignores postcode changes). Forced Auto Loop."""
