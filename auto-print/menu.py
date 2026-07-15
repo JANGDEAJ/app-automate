@@ -146,13 +146,13 @@ def auto_loop_step_by_step_menu():
         elif choice == '2': auto.test_al_02(); input("\nPress Enter...")
         elif choice == '3': auto.test_al_03(); input("\nPress Enter...")
         elif choice == '4': auto.test_al_04(); input("\nPress Enter...")
-        elif choice == '5': auto.test_al_05(); input("\nPress Enter...")
+        elif choice == '5': auto.test_al_05_postcode(auto.get_first_row_data()['รหัสไปรษณีย์ ผู้รับ']); input("\nPress Enter...")
         elif choice == '6': auto.test_al_06(); input("\nPress Enter...")
         elif choice == '7': auto.test_al_07(); input("\nPress Enter...")
         elif choice == '8': auto.test_al_08(); input("\nPress Enter...")
-        elif choice == '9': auto.test_al_09(auto.get_first_row_data()['name']); input("\nPress Enter...")
-        elif choice == '10': auto.test_al_10(auto.get_first_row_data()['surname']); input("\nPress Enter...")
-        elif choice == '11': auto.test_al_11(); input("\nPress Enter...")
+        elif choice == '9': auto.test_al_09(); input("\nPress Enter...")
+        elif choice == '10': auto.test_al_10(auto.get_first_row_data()['ชื่อผู้รับ']); input("\nPress Enter...")
+        elif choice == '11': auto.test_al_11(auto.get_first_row_data()['นามสกุลผู้รับ']); input("\nPress Enter...")
         elif choice == '12': auto.test_al_12(); input("\nPress Enter...")
         elif choice == '13': break
 

@@ -37,7 +37,7 @@ COORDINATES = {
     "fl2_07": (895, 722),
     "fl2_09": (1494, 1043),
     "fl2_11": (1028, 699),
-    "fl2_12": (1494, 1043),
+    "fl2_12": (188, 280),
     "fl2_13": (1494, 1043),
     "fl2_14": (1494, 1043),
     "fl2_15": (1494, 1043),
@@ -68,7 +68,7 @@ COORDINATES = {
     "fl_07": (895, 722),
     "fl_09": (1494, 1043),
     "fl_11": (1494, 1043),
-    "fl_12": (234, 343),
+    "fl_12": (188, 280),
     "fl_13": (1494, 1043),
     "fl_14": (1494, 1043),
     "fl_15": (1494, 1043),
@@ -361,11 +361,11 @@ def test_copy_serial():
 
 def test_fl_01(): 
     move_and_click(COORDINATES["fl_01"])
-    time.sleep(2.3)
+    time.sleep(2.1)
 def test_fl_02(): 
     move_and_click(COORDINATES["fl_02"])
-    time.sleep(2.3)
-def test_fl_03(phone): paste_value(COORDINATES["fl_03"], phone)
+    time.sleep(2.1)
+def test_fl_03(phone): paste_fast_15(COORDINATES["fl_03"], phone)
 def test_fl_04():
     move_and_click(COORDINATES["fl_04"])
     time.sleep(0.2)
@@ -393,10 +393,10 @@ def test_fl_10_postcode(postcode):
     time.sleep(DELAYS["action_wait"])
 def test_fl_11(): 
     move_and_click(COORDINATES["fl_11"])
-    time.sleep(8.0)
+    time.sleep(6.85)
 def test_fl_12(): 
     move_and_click(COORDINATES["fl_12"])
-    time.sleep(2.8)
+    time.sleep(2.1)
 def test_fl_13():
     move_and_click(COORDINATES["fl_13"])
     time.sleep(0.2)
@@ -407,27 +407,29 @@ def test_fl_15():
     move_and_click(COORDINATES["fl_15"])
     time.sleep(0.2)
 def test_fl_16():
-    paste_value(COORDINATES["fl_16"], "1")
-    time.sleep(0.2)
+    paste_fast_15(COORDINATES["fl_16"], "1")
 def test_fl_17(): 
     move_and_click(COORDINATES["fl_17"])
-    time.sleep(1.8)
+    time.sleep(2.1)
 def test_fl_18():
     move_and_click(COORDINATES["fl_18"])
-    time.sleep(0.2)
-def test_fl_19(name): paste_value(COORDINATES["fl_19"], name)
-def test_fl_20(surname): paste_value(COORDINATES["fl_20"], surname)
-def test_fl_21(phone): paste_value(COORDINATES["fl_21"], phone)
+    time.sleep(2.1)
+def test_fl_19(name): paste_fast_15(COORDINATES["fl_19"], name)
+def test_fl_20(surname): paste_fast_15(COORDINATES["fl_20"], surname)
+def test_fl_21(phone): paste_fast_15(COORDINATES["fl_21"], phone)
 def test_fl_22():
     move_and_click(COORDINATES["fl_22"])
     time.sleep(0.2)
+def test_fl_23():
+    move_and_click((1026, 704))
+    time.sleep(1.1)
 def test_fl2_01():
     move_and_click(COORDINATES["fl2_01"])
-    time.sleep(2.3)
+    time.sleep(2.1)
 def test_fl2_02():
     move_and_click(COORDINATES["fl2_02"])
-    time.sleep(2.3)
-def test_fl2_03(phone): paste_value(COORDINATES["fl2_03"], phone)
+    time.sleep(2.1)
+def test_fl2_03(phone): paste_fast_15(COORDINATES["fl2_03"], phone)
 def test_fl2_04():
     move_and_click(COORDINATES["fl2_04"])
     time.sleep(0.2)
@@ -458,10 +460,10 @@ def test_fl2_10b():
     time.sleep(0.2)
 def test_fl2_11():
     move_and_click(COORDINATES["fl2_11"])
-    time.sleep(8.0)
+    time.sleep(6.85)
 def test_fl2_12():
     move_and_click(COORDINATES["fl2_12"])
-    time.sleep(0.2)
+    time.sleep(2.1)
 def test_fl2_13():
     move_and_click(COORDINATES["fl2_13"])
     time.sleep(0.2)
@@ -469,20 +471,22 @@ def test_fl2_14():
     move_and_click(COORDINATES["fl2_14"])
     time.sleep(0.2)
 def test_fl2_15():
-    paste_value(COORDINATES["fl2_15"], "1")
-    time.sleep(0.2)
+    paste_fast_15(COORDINATES["fl2_15"], "1")
 def test_fl2_16():
     move_and_click(COORDINATES["fl2_16"])
     time.sleep(1.8)
 def test_fl2_17():
     move_and_click(COORDINATES["fl2_17"])
     time.sleep(0.2)
-def test_fl2_18(name): paste_value(COORDINATES["fl2_18"], name)
-def test_fl2_19(surname): paste_value(COORDINATES["fl2_19"], surname)
-def test_fl2_20(phone): paste_value(COORDINATES["fl2_20"], phone)
+def test_fl2_18(name): paste_fast_15(COORDINATES["fl2_18"], name)
+def test_fl2_19(surname): paste_fast_15(COORDINATES["fl2_19"], surname)
+def test_fl2_20(phone): paste_fast_15(COORDINATES["fl2_20"], phone)
 def test_fl2_21():
     move_and_click(COORDINATES["fl2_21"])
     time.sleep(0.2)
+def test_fl2_22():
+    move_and_click((1026, 704))
+    time.sleep(1.1)
 def run_first_trial_2():
     """Runs the alternative First Loop 2."""
     row = get_first_row_data()
@@ -520,9 +524,9 @@ def run_first_trial_2():
     test_fl2_17()
     test_fl2_18(name)
     test_fl2_19(surname)
-    test_fl2_20(phone)
+    test_fl2_20("0987654321")
     test_fl2_21()
-
+    test_fl2_22()
 
 def run_first_trial(row=None):
     """Runs the first loop starting from Click 2."""
@@ -564,6 +568,7 @@ def run_first_trial(row=None):
     test_fl_20(surname)
     test_fl_21("0987654321")
     test_fl_22()
+    test_fl_23()
 
 def test_sl_01(): 
     move_and_click(COORDINATES["sl_01"])
@@ -592,10 +597,10 @@ def test_sl_07_postcode(postcode):
     time.sleep(DELAYS["action_wait"])
 def test_sl_08(): 
     move_and_click(COORDINATES["sl_08"])
-    time.sleep(8.0)
+    time.sleep(6.85)
 def test_sl_09(): 
     move_and_click(COORDINATES["sl_09"])
-    time.sleep(3.0)
+    time.sleep(2.1)
 def test_sl_10(): 
     move_and_click(COORDINATES["sl_10"])
     time.sleep(0.3)
@@ -610,16 +615,19 @@ def test_sl_13():
     time.sleep(0.2)
 def test_sl_14(): 
     move_and_click(COORDINATES["sl_14"])
-    time.sleep(1.5)
+    time.sleep(2.1)
 def test_sl_15():
     move_and_click(COORDINATES["sl_15"])
     time.sleep(0.2)
-def test_sl_16(name): paste_value(COORDINATES["sl_16"], name)
-def test_sl_17(surname): paste_value(COORDINATES["sl_17"], surname)
-def test_sl_18(phone): paste_value(COORDINATES["sl_18"], phone)
+def test_sl_16(name): paste_fast_15(COORDINATES["sl_16"], name)
+def test_sl_17(surname): paste_fast_15(COORDINATES["sl_17"], surname)
+def test_sl_18(phone): paste_fast_15(COORDINATES["sl_18"], phone)
 def test_sl_19():
     move_and_click(COORDINATES["sl_19"])
     time.sleep(0.2)
+def test_sl_20():
+    move_and_click((1026, 704))
+    time.sleep(1.1)
 def test_sl2_01():
     move_and_click(COORDINATES["sl2_01"])
     time.sleep(0.2)
@@ -650,13 +658,13 @@ def test_sl2_08():
     time.sleep(0.2)
 def test_sl2_09():
     move_and_click(COORDINATES["sl2_09"])
-    time.sleep(8.0)
+    time.sleep(6.85)
 def test_sl2_10():
     move_and_click(COORDINATES["sl2_10"])
     time.sleep(0.2)
 def test_sl2_11():
     move_and_click(COORDINATES["sl2_11"])
-    time.sleep(3.0)
+    time.sleep(2.1)
 def test_sl2_12():
     move_and_click(COORDINATES["sl2_12"])
     time.sleep(0.3)
@@ -667,20 +675,23 @@ def test_sl2_14():
     move_and_click(COORDINATES["sl2_14"])
     time.sleep(0.3)
 def test_sl2_15():
-    paste_value(COORDINATES["sl2_15"], "1")
-    time.sleep(0.2)
+    paste_fast_15(COORDINATES["sl2_15"], "1")
+    time.sleep(1.5)
 def test_sl2_16():
     move_and_click(COORDINATES["sl2_16"])
     time.sleep(2.0)
 def test_sl2_17():
     move_and_click(COORDINATES["sl2_17"])
     time.sleep(2.0)
-def test_sl2_18(name): paste_value(COORDINATES["sl2_18"], name)
-def test_sl2_19(surname): paste_value(COORDINATES["sl2_19"], surname)
-def test_sl2_20(phone): paste_value(COORDINATES["sl2_20"], phone)
+def test_sl2_18(name): paste_fast_15(COORDINATES["sl2_18"], name)
+def test_sl2_19(surname): paste_fast_15(COORDINATES["sl2_19"], surname)
+def test_sl2_20(phone): paste_fast_15(COORDINATES["sl2_20"], phone)
 def test_sl2_21():
     move_and_click(COORDINATES["sl2_21"])
     time.sleep(0.2)
+def test_sl2_22():
+    move_and_click((1026, 704))
+    time.sleep(1.1)
 def run_second_loop_2(row=None):
     """Runs the alternative Second Loop 2 (Postcode changed)."""
     if row is None:
@@ -721,6 +732,7 @@ def run_second_loop_2(row=None):
     test_sl2_19(surname)
     test_sl2_20(phone)
     test_sl2_21()
+    test_sl2_22()
 
 
 def run_second_loop(row=None):
@@ -758,6 +770,7 @@ def run_second_loop(row=None):
     test_sl_17(surname)
     test_sl_18("0987654321")
     test_sl_19()
+    test_sl_20()
 
 def test_al_01():
     move_and_click(COORDINATES["al_01"])
@@ -787,12 +800,15 @@ def test_al_08():
     time.sleep(0.2)
 def test_al_09():
     move_and_click(COORDINATES["al_09"])
+    time.sleep(2.1)
+def test_al_10(name): paste_fast_15(COORDINATES["al_10"], name)
+def test_al_11(surname): paste_fast_15(COORDINATES["al_11"], surname)
 def test_al_12(): 
     move_and_click(COORDINATES["al_12"])
-    time.sleep(1.5)
+    time.sleep(1.1)
 def test_al_13():
     move_and_click(COORDINATES["al_13"])
-    time.sleep(0.2)
+    time.sleep(1.1)
 def test_al2_01():
     move_and_click(COORDINATES["al2_01"])
     time.sleep(0.2)
@@ -824,15 +840,15 @@ def test_al2_09():
     time.sleep(0.2)
 def test_al2_10():
     move_and_click(COORDINATES["al2_10"])
-    time.sleep(1.85)
+    time.sleep(2.1)
 def test_al2_11(name): paste_fast_15(COORDINATES["al2_11"], name)
 def test_al2_12(surname): paste_fast_15(COORDINATES["al2_12"], surname)
 def test_al2_13():
     move_and_click(COORDINATES["al2_13"])
-    time.sleep(0.85)
+    time.sleep(1.1)
 def test_al2_14():
     move_and_click(COORDINATES["al2_14"])
-    time.sleep(0.35)
+    time.sleep(1.1)
 
 def run_auto_loop_2(row):
     """Runs the alternative Auto Loop 2."""
