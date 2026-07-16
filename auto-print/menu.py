@@ -243,11 +243,13 @@ def main():
         print("12. MASTER RUN")
         print("13. RUN CALIBRATION")
         print("14. MANUAL SCAN")
+        print("15. SHOW UPCOMING POSTCODE GROUPS")
+        print("16. FIND REAL NEXT PERSON (Fix Queue Gaps)")
         print("=" * 40)
         print("q. Quit")
         print("=" * 40)
         
-        choice = input("Enter your choice (1-14 or q): ")
+        choice = input("Enter your choice (1-16 or q): ")
         if choice.lower() == 'q':
             print("Exiting...")
             sys.exit(0)
@@ -374,17 +376,16 @@ def main():
             try:
                 batch_size = int(input("How many additional Auto Loops to run after? "))
                 auto = get_automate()
+                print("Starting in 2 seconds... Get ready!")
+                time.sleep(2)
                 auto.run_first_trial()
                 print("=" * 40)
-                ans = input("First Loop successfully finished? (y/n): ")
-                if ans.lower() == 'y':
-                    print("Scanning for first loop tracking number...")
-                    tracking = auto.scan_for_tracking_number()
-                    auto.mark_first_unprocessed_as_done(tracking)
-                    if batch_size > 0:
-                        auto.run_loop_automation(batch_size)
-                else:
-                    print("Did not update CSV. Aborting batch sequence.")
+                print("Scanning for first loop tracking number...")
+                tracking = auto.scan_for_tracking_number()
+                auto.mark_first_unprocessed_as_done(tracking)
+                if batch_size > 0:
+                    auto.run_loop_automation(batch_size)
+
             except ValueError:
                 print("Invalid number.")
             except Exception as e:
@@ -396,17 +397,16 @@ def main():
             try:
                 batch_size = int(input("How many additional Auto Loop 2s to run after? "))
                 auto = get_automate()
+                print("Starting in 2 seconds... Get ready!")
+                time.sleep(2)
                 auto.run_first_trial_2()
                 print("=" * 40)
-                ans = input("First Loop 2 successfully finished? (y/n): ")
-                if ans.lower() == 'y':
-                    print("Scanning for first loop 2 tracking number...")
-                    tracking = auto.scan_for_tracking_number()
-                    auto.mark_first_unprocessed_as_done(tracking)
-                    if batch_size > 0:
-                        auto.run_loop_automation_2(batch_size)
-                else:
-                    print("Did not update CSV. Aborting batch sequence.")
+                print("Scanning for first loop 2 tracking number...")
+                tracking = auto.scan_for_tracking_number()
+                auto.mark_first_unprocessed_as_done(tracking)
+                if batch_size > 0:
+                    auto.run_loop_automation_2(batch_size)
+
             except ValueError:
                 print("Invalid number.")
             except Exception as e:
@@ -418,17 +418,16 @@ def main():
             try:
                 batch_size = int(input("How many additional Auto Loops to run after? "))
                 auto = get_automate()
+                print("Starting in 2 seconds... Get ready!")
+                time.sleep(2)
                 auto.run_second_loop()
                 print("=" * 40)
-                ans = input("Second Loop successfully finished? (y/n): ")
-                if ans.lower() == 'y':
-                    print("Scanning for second loop tracking number...")
-                    tracking = auto.scan_for_tracking_number()
-                    auto.mark_first_unprocessed_as_done(tracking)
-                    if batch_size > 0:
-                        auto.run_loop_automation(batch_size)
-                else:
-                    print("Did not update CSV. Aborting batch sequence.")
+                print("Scanning for second loop tracking number...")
+                tracking = auto.scan_for_tracking_number()
+                auto.mark_first_unprocessed_as_done(tracking)
+                if batch_size > 0:
+                    auto.run_loop_automation(batch_size)
+
             except ValueError:
                 print("Invalid number.")
             except Exception as e:
@@ -440,17 +439,16 @@ def main():
             try:
                 batch_size = int(input("How many additional Auto Loop 2s to run after? "))
                 auto = get_automate()
+                print("Starting in 2 seconds... Get ready!")
+                time.sleep(2)
                 auto.run_second_loop_2()
                 print("=" * 40)
-                ans = input("Second Loop 2 successfully finished? (y/n): ")
-                if ans.lower() == 'y':
-                    print("Scanning for second loop 2 tracking number...")
-                    tracking = auto.scan_for_tracking_number()
-                    auto.mark_first_unprocessed_as_done(tracking)
-                    if batch_size > 0:
-                        auto.run_loop_automation_2(batch_size)
-                else:
-                    print("Did not update CSV. Aborting batch sequence.")
+                print("Scanning for second loop 2 tracking number...")
+                tracking = auto.scan_for_tracking_number()
+                auto.mark_first_unprocessed_as_done(tracking)
+                if batch_size > 0:
+                    auto.run_loop_automation_2(batch_size)
+
             except ValueError:
                 print("Invalid number.")
             except Exception as e:
@@ -487,6 +485,20 @@ def main():
                     scan_history.update_csv_with_real_numbers(pairs)
             except Exception as e:
                 print(f"Error during scan: {e}")
+            input("\nPress Enter to return to main menu...")
+            
+
+        elif choice == '15':
+            print("\nCalculating upcoming postcode groups...")
+            auto = get_automate()
+            auto.show_upcoming_postcode_groups()
+            input("\nPress Enter to return to main menu...")
+            
+
+        elif choice == '16':
+            print("\nLaunching Queue Fixer...")
+            auto = get_automate()
+            auto.find_real_next_person()
             input("\nPress Enter to return to main menu...")
             
         else:

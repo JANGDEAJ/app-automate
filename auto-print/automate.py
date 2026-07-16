@@ -10,7 +10,10 @@ from pywinauto import Desktop
 
 # ---- Abortable Sleep Override ----
 SLOW_MODE = '--slow' in sys.argv
-_original_sleep = time.sleep
+
+if not hasattr(time, '_original_sleep'):
+    time._original_sleep = time.sleep
+
 def abortable_sleep(duration):
     if SLOW_MODE:
         duration += 1.0
@@ -23,10 +26,11 @@ def abortable_sleep(duration):
             keyboard.release('shift')
             keyboard.release('alt')
             raise Exception("Run aborted by user ('q' pressed)")
-        _original_sleep(0.1)
+        time._original_sleep(0.1)
     remaining = duration - (time.time() - start)
     if remaining > 0:
-        _original_sleep(remaining)
+        time._original_sleep(remaining)
+
 time.sleep = abortable_sleep
 
 
@@ -390,16 +394,16 @@ def test_fl_02():
 def test_fl_03(phone): paste_fast_15(COORDINATES["fl_03"], phone)
 def test_fl_04():
     move_and_click(COORDINATES["fl_04"])
-    time.sleep(0.2)
+    time.sleep(0.6)
 def test_fl_05():
     move_and_click(COORDINATES["fl_05"])
-    time.sleep(0.2)
+    time.sleep(0.6)
 def test_fl_06():
     move_and_click(COORDINATES["fl_06"])
-    time.sleep(0.2)
+    time.sleep(0.6)
 def test_fl_07():
     move_and_click(COORDINATES["fl_07"])
-    time.sleep(0.2)
+    time.sleep(0.6)
 def test_fl_08_weight():
     pyperclip.copy("50")
     time.sleep(DELAYS["clipboard_wait"])
@@ -407,7 +411,7 @@ def test_fl_08_weight():
     time.sleep(DELAYS["action_wait"])
 def test_fl_09():
     move_and_click(COORDINATES["fl_09"])
-    time.sleep(0.2)
+    time.sleep(0.6)
 def test_fl_10_postcode(postcode):
     pyperclip.copy(str(postcode))
     time.sleep(DELAYS["clipboard_wait"])
@@ -421,13 +425,13 @@ def test_fl_12():
     time.sleep(2.1)
 def test_fl_13():
     move_and_click(COORDINATES["fl_13"])
-    time.sleep(0.2)
+    time.sleep(0.6)
 def test_fl_14():
     move_and_click(COORDINATES["fl_14"])
-    time.sleep(0.2)
+    time.sleep(0.6)
 def test_fl_15():
     move_and_click(COORDINATES["fl_15"])
-    time.sleep(0.2)
+    time.sleep(0.6)
 def test_fl_16():
     paste_fast_15(COORDINATES["fl_16"], "1")
 def test_fl_17(): 
@@ -441,7 +445,7 @@ def test_fl_20(surname): paste_fast_15(COORDINATES["fl_20"], surname)
 def test_fl_21(phone): paste_fast_15(COORDINATES["fl_21"], phone)
 def test_fl_22():
     move_and_click(COORDINATES["fl_22"])
-    time.sleep(0.2)
+    time.sleep(0.6)
 def test_fl_23():
     move_and_click((1026, 704))
     time.sleep(1.1)
@@ -454,16 +458,16 @@ def test_fl2_02():
 def test_fl2_03(phone): paste_fast_15(COORDINATES["fl2_03"], phone)
 def test_fl2_04():
     move_and_click(COORDINATES["fl2_04"])
-    time.sleep(0.2)
+    time.sleep(0.6)
 def test_fl2_05():
     move_and_click(COORDINATES["fl2_05"])
-    time.sleep(0.2)
+    time.sleep(0.6)
 def test_fl2_06():
     move_and_click(COORDINATES["fl2_06"])
-    time.sleep(0.2)
+    time.sleep(0.6)
 def test_fl2_07():
     move_and_click(COORDINATES["fl2_07"])
-    time.sleep(0.2)
+    time.sleep(0.6)
 def test_fl2_08_weight():
     pyperclip.copy("50")
     time.sleep(DELAYS["clipboard_wait"])
@@ -471,7 +475,7 @@ def test_fl2_08_weight():
     time.sleep(DELAYS["action_wait"])
 def test_fl2_09():
     move_and_click(COORDINATES["fl2_09"])
-    time.sleep(0.2)
+    time.sleep(0.6)
 def test_fl2_10_postcode(postcode):
     pyperclip.copy(str(postcode))
     time.sleep(DELAYS["clipboard_wait"])
@@ -479,7 +483,7 @@ def test_fl2_10_postcode(postcode):
     time.sleep(DELAYS["action_wait"])
 def test_fl2_10b():
     move_and_click(COORDINATES["fl2_09"])
-    time.sleep(0.2)
+    time.sleep(0.6)
 def test_fl2_11():
     move_and_click(COORDINATES["fl2_11"])
     time.sleep(6.85)
@@ -488,24 +492,24 @@ def test_fl2_12():
     time.sleep(2.1)
 def test_fl2_13():
     move_and_click(COORDINATES["fl2_13"])
-    time.sleep(0.2)
+    time.sleep(0.6)
 def test_fl2_14():
     move_and_click(COORDINATES["fl2_14"])
-    time.sleep(0.2)
+    time.sleep(0.6)
 def test_fl2_15():
-    paste_fast_15(COORDINATES["fl2_15"], "1")
+    move_and_click(COORDINATES["fl2_15"])
+    time.sleep(0.6)
 def test_fl2_16():
-    move_and_click(COORDINATES["fl2_16"])
-    time.sleep(1.8)
+    paste_fast_15(COORDINATES["fl2_16"], "1")
 def test_fl2_17():
     move_and_click(COORDINATES["fl2_17"])
-    time.sleep(0.2)
+    time.sleep(0.6)
 def test_fl2_18(name): paste_fast_15(COORDINATES["fl2_18"], name)
 def test_fl2_19(surname): paste_fast_15(COORDINATES["fl2_19"], surname)
 def test_fl2_20(phone): paste_fast_15(COORDINATES["fl2_20"], phone)
 def test_fl2_21():
     move_and_click(COORDINATES["fl2_21"])
-    time.sleep(0.2)
+    time.sleep(0.6)
 def test_fl2_22():
     move_and_click((1026, 704))
     time.sleep(1.1)
@@ -594,16 +598,16 @@ def run_first_trial(row=None):
 
 def test_sl_01(): 
     move_and_click(COORDINATES["sl_01"])
-    time.sleep(0.2)
+    time.sleep(0.4)
 def test_sl_02():
     move_and_click(COORDINATES["sl_02"])
-    time.sleep(0.2)
+    time.sleep(0.4)
 def test_sl_03():
     move_and_click(COORDINATES["sl_03"])
-    time.sleep(0.2)
+    time.sleep(0.4)
 def test_sl_04():
     move_and_click(COORDINATES["sl_04"])
-    time.sleep(0.2)
+    time.sleep(0.4)
 def test_sl_05_weight():
     pyperclip.copy("50")
     time.sleep(DELAYS["clipboard_wait"])
@@ -611,7 +615,7 @@ def test_sl_05_weight():
     time.sleep(DELAYS["action_wait"])
 def test_sl_06():
     move_and_click(COORDINATES["sl_06"])
-    time.sleep(0.2)
+    time.sleep(0.4)
 def test_sl_07_postcode(postcode):
     pyperclip.copy(str(postcode))
     time.sleep(DELAYS["clipboard_wait"])
@@ -625,13 +629,13 @@ def test_sl_09():
     time.sleep(2.1)
 def test_sl_10(): 
     move_and_click(COORDINATES["sl_10"])
-    time.sleep(0.3)
+    time.sleep(0.5)
 def test_sl_11(): 
     move_and_click(COORDINATES["sl_11"])
-    time.sleep(0.3)
+    time.sleep(0.5)
 def test_sl_12(): 
     move_and_click(COORDINATES["sl_12"])
-    time.sleep(0.3)
+    time.sleep(0.5)
 def test_sl_13():
     paste_value(COORDINATES["sl_13"], "1")
     time.sleep(0.2)
@@ -640,28 +644,28 @@ def test_sl_14():
     time.sleep(2.1)
 def test_sl_15():
     move_and_click(COORDINATES["sl_15"])
-    time.sleep(0.2)
+    time.sleep(0.4)
 def test_sl_16(name): paste_fast_15(COORDINATES["sl_16"], name)
 def test_sl_17(surname): paste_fast_15(COORDINATES["sl_17"], surname)
 def test_sl_18(phone): paste_fast_15(COORDINATES["sl_18"], phone)
 def test_sl_19():
     move_and_click(COORDINATES["sl_19"])
-    time.sleep(0.2)
+    time.sleep(0.4)
 def test_sl_20():
     move_and_click((1026, 704))
     time.sleep(1.1)
 def test_sl2_01():
     move_and_click(COORDINATES["sl2_01"])
-    time.sleep(0.2)
+    time.sleep(0.4)
 def test_sl2_02():
     move_and_click(COORDINATES["sl2_02"])
-    time.sleep(0.2)
+    time.sleep(0.4)
 def test_sl2_03():
     move_and_click(COORDINATES["sl2_03"])
-    time.sleep(0.2)
+    time.sleep(0.4)
 def test_sl2_04():
     move_and_click(COORDINATES["sl2_04"])
-    time.sleep(0.2)
+    time.sleep(0.4)
 def test_sl2_05_weight():
     pyperclip.copy("50")
     time.sleep(DELAYS["clipboard_wait"])
@@ -669,7 +673,7 @@ def test_sl2_05_weight():
     time.sleep(DELAYS["action_wait"])
 def test_sl2_06():
     move_and_click(COORDINATES["sl2_06"])
-    time.sleep(0.2)
+    time.sleep(0.4)
 def test_sl2_07_postcode(postcode):
     pyperclip.copy(str(postcode))
     time.sleep(1.0)
@@ -677,25 +681,25 @@ def test_sl2_07_postcode(postcode):
     time.sleep(1.0)
 def test_sl2_08():
     move_and_click(COORDINATES["sl2_08"])
-    time.sleep(0.2)
+    time.sleep(0.4)
 def test_sl2_09():
     move_and_click(COORDINATES["sl2_09"])
     time.sleep(6.85)
 def test_sl2_10():
     move_and_click(COORDINATES["sl2_10"])
-    time.sleep(0.2)
+    time.sleep(0.4)
 def test_sl2_11():
     move_and_click(COORDINATES["sl2_11"])
     time.sleep(2.1)
 def test_sl2_12():
     move_and_click(COORDINATES["sl2_12"])
-    time.sleep(0.3)
+    time.sleep(0.5)
 def test_sl2_13():
     move_and_click(COORDINATES["sl2_13"])
-    time.sleep(0.3)
+    time.sleep(0.5)
 def test_sl2_14():
     move_and_click(COORDINATES["sl2_14"])
-    time.sleep(0.3)
+    time.sleep(0.5)
 def test_sl2_15():
     paste_fast_15(COORDINATES["sl2_15"], "1")
     time.sleep(1.5)
@@ -710,7 +714,7 @@ def test_sl2_19(surname): paste_fast_15(COORDINATES["sl2_19"], surname)
 def test_sl2_20(phone): paste_fast_15(COORDINATES["sl2_20"], phone)
 def test_sl2_21():
     move_and_click(COORDINATES["sl2_21"])
-    time.sleep(0.2)
+    time.sleep(0.4)
 def test_sl2_22():
     move_and_click((1026, 704))
     time.sleep(1.1)
@@ -796,16 +800,16 @@ def run_second_loop(row=None):
 
 def test_al_01():
     move_and_click(COORDINATES["al_01"])
-    time.sleep(0.2)
+    time.sleep(0.4)
 def test_al_02():
     move_and_click(COORDINATES["al_02"])
-    time.sleep(0.2)
+    time.sleep(0.4)
 def test_al_03():
     move_and_click(COORDINATES["al_03"])
-    time.sleep(0.2)
+    time.sleep(0.4)
 def test_al_04():
     move_and_click(COORDINATES["al_04"])
-    time.sleep(0.2)
+    time.sleep(0.4)
 def test_al_05_postcode(postcode):
     pyperclip.copy(str(postcode))
     time.sleep(DELAYS["clipboard_wait"])
@@ -819,7 +823,7 @@ def test_al_07():
     time.sleep(2.0)
 def test_al_08():
     move_and_click(COORDINATES["al_08"])
-    time.sleep(0.2)
+    time.sleep(0.4)
 def test_al_09():
     move_and_click(COORDINATES["al_09"])
     time.sleep(2.1)
@@ -833,16 +837,16 @@ def test_al_13():
     time.sleep(1.1)
 def test_al2_01():
     move_and_click(COORDINATES["al2_01"])
-    time.sleep(0.2)
+    time.sleep(0.4)
 def test_al2_02():
     move_and_click(COORDINATES["al2_02"])
-    time.sleep(0.2)
+    time.sleep(0.4)
 def test_al2_03():
     move_and_click(COORDINATES["al2_03"])
-    time.sleep(0.2)
+    time.sleep(0.4)
 def test_al2_04():
     move_and_click(COORDINATES["al2_04"])
-    time.sleep(0.2)
+    time.sleep(0.4)
 def test_al2_05_postcode(postcode):
     pyperclip.copy(str(postcode))
     time.sleep(1.0)
@@ -850,7 +854,7 @@ def test_al2_05_postcode(postcode):
     time.sleep(1.0)
 def test_al2_06():
     move_and_click(COORDINATES["al2_06"])
-    time.sleep(0.2)
+    time.sleep(0.4)
 def test_al2_07():
     move_and_click(COORDINATES["al2_07"])
     time.sleep(6.85)
@@ -859,7 +863,7 @@ def test_al2_08():
     time.sleep(1.35)
 def test_al2_09():
     move_and_click(COORDINATES["al2_09"])
-    time.sleep(0.2)
+    time.sleep(0.4)
 def test_al2_10():
     move_and_click(COORDINATES["al2_10"])
     time.sleep(2.1)
@@ -1033,21 +1037,54 @@ def run_master_run(batch_size):
     print("=" * 40)
     print(f"Finished processing {len(saved_indices)} Auto Loops.")
     print("Summary of what was captured:")
-    for idx, t in saved_indices:
-        name = df.loc[idx, 'ชื่อผู้รับ']
-        print(f"  -> {name}: {t if t else 'NOT FOUND (will save as DONE)'}")
-        
+    for i, (idx, t) in enumerate(saved_indices, 1):
+        name = df.loc[idx, df.columns[0]] if len(df.columns) > 0 else 'Unknown'
+        print(f"  {i}. {name}: {t if t else 'NOT FOUND (will save as DONE)'}")
+
+    print("=" * 40)
     choice = input(f"\nSuccessfully finished all {len(saved_indices)} Auto Loops? (y/n): ")
-    if choice.lower() == 'y':
-        df = pd.read_csv(DATA_FILE, encoding=ENCODING)  # Re-read fresh
-        for idx, tracking in saved_indices:
-            df.loc[idx, 'TrackingNo'] = tracking if tracking else 'DONE'
-        df.to_csv(DATA_FILE, index=False, encoding=ENCODING)
-        excel_file = DATA_FILE.replace('.csv', '.xlsx')
+    
+    failed_indices_list = []
+    if choice.lower() == 'n':
+        print("\nWhich ones failed? Enter the numbers separated by commas (e.g. 3, 26).")
+        print("Or just press Enter if the entire batch is broken.")
+        fail_input = input("Failed numbers (or Enter to discard all): ").strip()
+        
+        if not fail_input:
+            print("No numbers provided. Discarding the entire batch. It will be retried next time.")
+            return
+            
+        parts = [p.strip() for p in fail_input.split(',')]
+        for p in parts:
+            if p.isdigit():
+                num = int(p)
+                if 1 <= num <= len(saved_indices):
+                    failed_indices_list.append(num)
+        
+        if failed_indices_list:
+            print(f"Understood. Will discard numbers: {failed_indices_list}")
+
+    df = pd.read_csv(DATA_FILE, encoding=ENCODING)  # Re-read fresh
+    
+    saved_count = 0
+    for i, (idx, tracking) in enumerate(saved_indices, 1):
+        if i in failed_indices_list:
+            continue # Skip saving this one!
+            
+        df.loc[idx, 'TrackingNo'] = tracking if tracking else 'DONE'
+        saved_count += 1
+        
+    df.to_csv(DATA_FILE, index=False, encoding=ENCODING)
+    excel_file = DATA_FILE.replace('.csv', '.xlsx')
+    try:
         df.to_excel(excel_file, index=False)
-        print(f"Saved all tracking numbers to CSV and Excel ({excel_file}).")
-    else:
-        print("Did not update CSV. The batch will be retried next time.")
+        if failed_indices_list:
+            print(f"Saved {saved_count} successful tracking numbers to CSV and Excel.")
+            print(f"The {len(failed_indices_list)} failed people are still unmarked and will be first in queue next time!")
+        else:
+            print(f"Saved all {saved_count} tracking numbers to CSV and Excel ({excel_file}).")
+    except PermissionError:
+        print(f"Saved to CSV, but COULD NOT save to {excel_file} because it is currently OPEN in Excel. Please close it.")
 
 def run_loop_automation_2(batch_size):
     """STRICT AUTO LOOP 2 BATCH (Ignores postcode changes). Forced Auto Loop 2."""
@@ -1142,24 +1179,54 @@ def run_loop_automation(batch_size):
     print("=" * 40)
     print(f"Finished processing {len(saved_indices)} Auto Loops.")
     print("Summary of what was captured:")
-    for idx, t in saved_indices:
-        name = df.loc[idx, 'ชื่อผู้รับ']
-        print(f"  -> {name}: {t if t else 'NOT FOUND (will save as DONE)'}")
-        
+    for i, (idx, t) in enumerate(saved_indices, 1):
+        name = df.loc[idx, df.columns[0]] if len(df.columns) > 0 else 'Unknown'
+        print(f"  {i}. {name}: {t if t else 'NOT FOUND (will save as DONE)'}")
+
+    print("=" * 40)
     choice = input(f"\nSuccessfully finished all {len(saved_indices)} Auto Loops? (y/n): ")
-    if choice.lower() == 'y':
-        df = pd.read_csv(DATA_FILE, encoding=ENCODING)  # Re-read fresh
-        for idx, tracking in saved_indices:
-            df.loc[idx, 'TrackingNo'] = tracking if tracking else 'DONE'
-        df.to_csv(DATA_FILE, index=False, encoding=ENCODING)
-        excel_file = DATA_FILE.replace('.csv', '.xlsx')
-        try:
-            df.to_excel(excel_file, index=False)
-            print(f"Saved all tracking numbers to CSV and Excel ({excel_file}).")
-        except PermissionError:
-            print(f"Saved to CSV, but COULD NOT save to {excel_file} because it is currently OPEN in Excel. Please close it.")
-    else:
-        print("Did not update CSV. The batch will be retried next time.")
+    
+    failed_indices_list = []
+    if choice.lower() == 'n':
+        print("\nWhich ones failed? Enter the numbers separated by commas (e.g. 3, 26).")
+        print("Or just press Enter if the entire batch is broken.")
+        fail_input = input("Failed numbers (or Enter to discard all): ").strip()
+        
+        if not fail_input:
+            print("No numbers provided. Discarding the entire batch. It will be retried next time.")
+            return
+            
+        parts = [p.strip() for p in fail_input.split(',')]
+        for p in parts:
+            if p.isdigit():
+                num = int(p)
+                if 1 <= num <= len(saved_indices):
+                    failed_indices_list.append(num)
+        
+        if failed_indices_list:
+            print(f"Understood. Will discard numbers: {failed_indices_list}")
+
+    df = pd.read_csv(DATA_FILE, encoding=ENCODING)  # Re-read fresh
+    
+    saved_count = 0
+    for i, (idx, tracking) in enumerate(saved_indices, 1):
+        if i in failed_indices_list:
+            continue # Skip saving this one!
+            
+        df.loc[idx, 'TrackingNo'] = tracking if tracking else 'DONE'
+        saved_count += 1
+        
+    df.to_csv(DATA_FILE, index=False, encoding=ENCODING)
+    excel_file = DATA_FILE.replace('.csv', '.xlsx')
+    try:
+        df.to_excel(excel_file, index=False)
+        if failed_indices_list:
+            print(f"Saved {saved_count} successful tracking numbers to CSV and Excel.")
+            print(f"The {len(failed_indices_list)} failed people are still unmarked and will be first in queue next time!")
+        else:
+            print(f"Saved all {saved_count} tracking numbers to CSV and Excel ({excel_file}).")
+    except PermissionError:
+        print(f"Saved to CSV, but COULD NOT save to {excel_file} because it is currently OPEN in Excel. Please close it.")
 
 def main():
     print("Running Full Automation...")
@@ -1169,3 +1236,145 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+def show_upcoming_postcode_groups():
+    try:
+        import pandas as pd
+        df = pd.read_csv(DATA_FILE, encoding=ENCODING)
+        
+        # Find unprocessed rows
+        unprocessed = df[df['TrackingNo'].isna() | (df['TrackingNo'].astype(str).str.strip() == '') | (df['TrackingNo'].astype(str) == 'nan')]
+        
+        if len(unprocessed) == 0:
+            print("\n=== NO UNPROCESSED PEOPLE REMAIN ===")
+            return
+            
+        groups = []
+        current_postcode = None
+        current_count = 0
+        
+        for _, row in unprocessed.iterrows():
+            # Postcode is usually in column index 2
+            pc = str(row.iloc[2]).replace('.0', '').strip()
+            if current_postcode is None:
+                current_postcode = pc
+                current_count = 1
+            elif pc == current_postcode:
+                current_count += 1
+            else:
+                groups.append({'postcode': current_postcode, 'count': current_count})
+                current_postcode = pc
+                current_count = 1
+                if len(groups) == 3:
+                    break
+                    
+        if len(groups) < 3 and current_postcode is not None:
+            groups.append({'postcode': current_postcode, 'count': current_count})
+            
+        print("\n" + "=" * 40)
+        print(" UPCOMING POSTCODE GROUPS ")
+        print("=" * 40)
+        for i, g in enumerate(groups):
+            if i == 0:
+                print(f"Current Postcode ({g['postcode']}) has {g['count']} people remaining.")
+            else:
+                print(f"Next Postcode ({g['postcode']}) will have {g['count']} people.")
+        print("=" * 40)
+        
+    except Exception as e:
+        print(f"Error reading CSV for upcoming groups: {e}")
+
+def find_real_next_person():
+    try:
+        import pandas as pd
+        df = pd.read_csv(DATA_FILE, encoding=ENCODING)
+        
+        # Unprocessed criteria
+        is_unprocessed = df['TrackingNo'].isna() | (df['TrackingNo'].astype(str).str.strip() == '') | (df['TrackingNo'].astype(str) == 'nan')
+        unprocessed = df[is_unprocessed]
+        
+        if len(unprocessed) == 0:
+            print("\n=== NO UNPROCESSED PEOPLE REMAIN ===")
+            return
+            
+        first_blank = unprocessed.index[0]
+        
+        # Processed criteria (excluding MANUAL_DONE and isolated randoms)
+        # We find the highest index that has a TrackingNo that isn't 'MANUAL_DONE'
+        is_processed = ~is_unprocessed & (df['TrackingNo'].astype(str) != 'MANUAL_DONE')
+        processed = df[is_processed]
+        
+        if len(processed) == 0:
+            print("\nNo one has been processed yet.")
+            return
+            
+        # To find the real end of the contiguous block, we start from the first_blank and look backwards?
+        # Or we can just look at the last contiguous block. 
+        # Actually, let's find the absolute last processed row that isn't isolated.
+        # Simple algorithm: Find the last row in processed. If there are massive gaps (> 100) before it, it's isolated.
+        # But even simpler: Just ask the user!
+        
+        last_processed = processed.index[-1]
+        
+        # Let's try to find a contiguous block by walking backwards from last_processed
+        # Actually, let's just show them the stats and ask.
+        print("\n" + "=" * 50)
+        print(" QUEUE FIXER ")
+        print("=" * 50)
+        print(f"First blank person found at: Row {first_blank}")
+        if last_processed > first_blank:
+            print(f"However, there are processed people AFTER that, going up to Row {last_processed}!")
+            real_next = last_processed + 1
+            print(f"The REAL next person after the main block is likely Row {real_next}.")
+        else:
+            print("The queue looks normal. No major gaps detected.")
+            real_next = first_blank
+            
+        print("\nWhere do you want to start?")
+        print(f"1. Start at Row {first_blank} (Normal)")
+        if last_processed > first_blank:
+            print(f"2. Start at Row {real_next} (Mark all gaps before {real_next} as ERROR_SKIPPED)")
+        print("3. Custom Row (Type the exact row number you want to start at)")
+        print("0. Cancel")
+        
+        choice = input("\nEnter choice: ")
+        
+        target_row = -1
+        if choice == '1':
+            target_row = first_blank
+        elif choice == '2' and last_processed > first_blank:
+            target_row = real_next
+        elif choice == '3':
+            try:
+                target_row = int(input("Enter the exact row number to start at: "))
+            except:
+                print("Invalid number.")
+                return
+        elif choice == '0':
+            print("Cancelled.")
+            return
+        else:
+            print("Invalid choice.")
+            return
+            
+        if target_row > first_blank:
+            print(f"\nMarking all blank rows before Row {target_row} as ERROR_SKIPPED...")
+            count = 0
+            for i in range(target_row):
+                if is_unprocessed[i]:
+                    df.loc[i, 'TrackingNo'] = 'ERROR_SKIPPED'
+                    count += 1
+            
+            df.to_csv(DATA_FILE, index=False, encoding=ENCODING)
+            try:
+                excel_file = DATA_FILE.replace('.csv', '.xlsx')
+                df.to_excel(excel_file, index=False)
+            except:
+                pass
+            print(f"Success! Marked {count} ghost rows as ERROR_SKIPPED.")
+            print(f"Your next batch will now perfectly start at Row {target_row}!")
+        else:
+            print(f"\nQueue untouched. Your next batch will start at Row {first_blank}.")
+            
+    except Exception as e:
+        print(f"Error in queue fixer: {e}")
